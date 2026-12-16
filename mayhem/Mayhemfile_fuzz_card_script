@@ -1,0 +1,11 @@
+project: savantenvs/ygopro-core
+target: fuzz_card_script
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_card_script/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz_card_script
+    libfuzzer: true
+    timeout: 5
